@@ -112,7 +112,7 @@ def main():
 					lines = f.readlines()
 				brokenKivyConfig = False
 				for i, line in enumerate(lines):
-					if line.startswith('default_font') and 'MPLUS1p-Medium.ttf' in line:
+					if line.startswith('default_font') and 'SarasaUiSC-Regular.ttf' in line:
 						brokenKivyConfig = True
 						lines[i] = "default_font = ['Roboto', 'data/fonts/Roboto-Regular.ttf', 'data/fonts/Roboto-Italic.ttf', 'data/fonts/Roboto-Bold.ttf', 'data/fonts/Roboto-BoldItalic.ttf']\n"
 				if brokenKivyConfig:

@@ -21,7 +21,7 @@ class GUI(App):
 	rootWidget = None
 	
 	def run(self):
-		LabelBase.register(DEFAULT_FONT, getGuiPath('fonts/MPLUS1p-Medium.ttf'))
+		LabelBase.register(DEFAULT_FONT, getGuiPath('fonts/SarasaUiSC-Regular.ttf'))
 		super(GUI, self).run()
 		Window.close()
 		if not self.rootWidget.hardExit:
@@ -36,6 +36,7 @@ class GUI(App):
 		#to take effect." caused by checking if booth variables are set after setting
 		#one of them without offering any way of setting booth at the same time
 		Logger.setLevel(logging.ERROR)
+		Config.set('input', 'mouse', 'mouse,multitouch_on_demand')
 		Window.minimum_width = 800
 		Window.minimum_height = 600
 		Logger.setLevel(realLevl)
@@ -85,9 +86,9 @@ class GUI(App):
 
 	def build_settings(self, settings):
 		settings.register_type('scrolloptions', SettingScrollOptions)
-		settings.add_json_panel('Settings', self.config, getGuiPath('json/settings_basic.json'))
-		settings.add_json_panel('Advanced', self.config, getGuiPath('json/settings_advanced.json'))
-		settings.add_json_panel('Tools', self.config, getGuiPath('json/settings_tools.json'))
+		settings.add_json_panel('设置', self.config, getGuiPath('json/settings_basic.json'))
+		settings.add_json_panel('高级', self.config, getGuiPath('json/settings_advanced.json'))
+		settings.add_json_panel('工具', self.config, getGuiPath('json/settings_tools.json'))
 
 	def on_config_change(self, config, section, key, value):
 		Logger.info("main.py: App.on_config_change: {0}, {1}, {2}, {3}".format(
@@ -98,6 +99,9 @@ class GUI(App):
 		super(GUI, self).close_settings(settings)
 		
 class MySettingsWithTabbedPanel(SettingsWithTabbedPanel):
+	def add_kivy_panel(self):
+		pass
+
 	def on_close(self):
 		Logger.info("main.py: MySettingsWithTabbedPanel.on_close")
 

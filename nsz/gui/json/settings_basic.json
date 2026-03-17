@@ -1,46 +1,46 @@
 [
 	{
 		"type": "scrolloptions",
-		"title": "Compression Level",
-		"desc": "Trade-off between compression speed and compression ratio. Default: 18, Max: 22",
+		"title": "压缩等级",
+		"desc": "压缩速度与压缩比之间的权衡。默认: 18, 最大: 22",
 		"section": "Settings",
 		"key": "level",
 		"options": [ "[Lv. 01] Debugging", "[Lv. 08] Faster", "[Lv. 12] Fast", "[Lv. 14] Normal", "[Lv. 18] Great (default)", "[Lv. 22] Ultra (recommended)" ]
 	},
 	{
 		"type": "bool",
-		"title": "[NSZ] Use Block Compression",
-		"desc": "NSZ: Use block compression instead of solid compression. Block compression allows highly multithreaded compression/decompression with random read access allowing compressed games to be played without decompression in the future however this comes with a low compression ratio cost. Block compression is the default option for XCZ.",
+		"title": "[NSZ] 使用块压缩",
+		"desc": "NSZ: 使用块压缩而非固实压缩。块压缩允许高度多线程压缩/解压缩, 并支持随机读取访问, 从而允许在未来无需解压缩即可运行压缩游戏。然而, 这也带来了压缩比损耗。块压缩是 XCZ 的默认选项。",
 		"section": "Settings",
 		"key": "block"
 	},
 	{
 		"type": "bool",
-		"title": "[XCZ] Use Solid Compression",
-		"desc": "XCZ: Use solid instead of block compression. XCZ produced that way will never be mountable. Solid compression is the default option for NSZ.",
+		"title": "[XCZ] 使用固实压缩",
+		"desc": "XCZ: 使用固实压缩而非块压缩。产生的 XCZ 文件将无法挂载。固实压缩是 NSZ 的默认选项。",
 		"section": "Settings",
 		"key": "solid"
 	},
 	{
 		"type": "scrolloptions",
-		"title": "Block Size",
-		"desc": "Block Size for random read access",
+		"title": "块大小",
+		"desc": "随机读取访问的块大小",
 		"section": "Settings",
 		"key": "bs",
 		"options": [ "64 KB", "128 KB", "256 KB", "512 KB", "1 MB  (default)", "2 MB", "4 MB", "8 MB", "16 MB" ]
 	},
 	{
 		"type": "scrolloptions",
-		"title": "Verify",
-		"desc": "Verifies files after compression raising an unhandled exception on hash mismatch and verify existing NSP and NSZ files when given as parameter. Quick skips the expensive and mostly useless PFS0 hash verification and only verifies NCA hashes. Full requires --keep when used for compression.",
+		"title": "校验",
+		"desc": "校验压缩后的文件, 并在哈希不匹配时抛出未处理异常。当作为参数给出时, 还会校验现有的 NSP 和 NSZ 文件。快速模式仅校验 NCA 哈希, 而完整模式在压缩操作时需要开启'保留原始数据'选项。",
 		"section": "Settings",
 		"key": "verify_options",
 		"options": [ "None", "Quick (NCA hashes)", "Full (NCA & PFS0 hashes)" ]
 	},
 	{
 		"type": "bool",
-		"title": "Keep Everything",
-		"desc": "Keep all useless files and partitions during compression to allow bit-identical recreation",
+		"title": "保留原始数据",
+		"desc": "在压缩操作时, 保留所有无用文件和分区, 以允许位完全相同的重新创建",
 		"section": "Settings",
 		"key": "keep"
 	}

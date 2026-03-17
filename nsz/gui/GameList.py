@@ -17,7 +17,7 @@ from functools import partial
 from nsz.gui.DraggableScrollbar import *
 from nsz.gui.GuiPath import *
 from nsz.PathTools import *
-from nsz.nut import Print
+from nsz.nut import Print, Keys
 from nsz import FileExistingChecks
 
 class SelectableRecycleBoxLayout(FocusBehavior, LayoutSelectionBehavior, RecycleBoxLayout):
@@ -116,6 +116,8 @@ class GameList(StackLayout):
 		self.addFiles(path)
 
 	def addFiles(self, path):
+		if not Keys.keys_loaded:
+			Keys.load_default()
 		fullPath = str(path.resolve())
 		try:
 			if path.is_dir():
@@ -125,9 +127,9 @@ class GameList(StackLayout):
 					if isGame(filepath) or isCompressedGameFile(filepath):
 						filepathStr = str(filepath.resolve())
 						if isGame(filepath):
-							extractedIdVersion = FileExistingChecks.ExtractTitleIDAndVersion(filepathStr)
+							extractedIdVersion = FileExistingChecks.ExtractTitleIDAndVersion(filepathStr, self.get_arguments())
 							if extractedIdVersion is None:
-								Print.error(f'Failed to extract TitleID/Version from filename "{Path(filepathStr).name}"')
+								Print.warning(f'Failed to extract TitleID/Version from filename "{Path(filepathStr).name}"')
 								extractedIdVersion = ("None", 0)
 							(titleIDExtracted, versionExtracted) = extractedIdVersion
 						else:
@@ -140,9 +142,9 @@ class GameList(StackLayout):
 			elif path.is_file():
 				if isGame(path) or isCompressedGameFile(path):
 					if isGame(path):
-						extractedIdVersion = FileExistingChecks.ExtractTitleIDAndVersion(fullPath)
+						extractedIdVersion = FileExistingChecks.ExtractTitleIDAndVersion(fullPath, self.get_arguments())
 						if extractedIdVersion is None:
-							Print.error(f'Failed to extract TitleID/Version from filename "{Path(fullPath).name}"')
+							Print.warning(f'Failed to extract TitleID/Version from filename "{Path(fullPath).name}"')
 							extractedIdVersion = ("None", 0)
 						(titleIDExtracted, versionExtracted) = extractedIdVersion
 					else:
@@ -153,12 +155,13 @@ class GameList(StackLayout):
 			else:
 				Print.warning("Warning: {0} isn't a file or folder!".format(fullPath))
 		except BaseException as e:
-			Print.error('Error while adding {0} to gamelist: {1}'.format(fullPath, str(e)))
+			Print.error(800, 'Error while adding {0} to gamelist: {1}'.format(fullPath, str(e)))
 			Print.exception()
 
 	def refresh(self):
 		if self.ids.DragAndDropFloatLayout:
 			self.remove_widget(self.ids.DragAndDropFloatLayout)
+			self.ids.DragAndDropFloatLayout = None
 		self.draggableScrollbar.slider.opacity = int(len(self.filelist) > 20)
 		self.recycleView.refresh(self.filelist)
 
@@ -169,3 +172,9 @@ class GameList(StackLayout):
 		if value >= 0:
 		#this to avoid 'maximum recursion depth exceeded' error
 			s.value=value
+
+	def get_arguments(self):
+		from kivy.app import App
+		from nsz.gui.NSZ_GUI import arguments
+		app = App.get_running_app()
+		return arguments(app.config, app.rootWidget)

@@ -131,5 +131,5 @@ if __name__ == "__main__":
 	if hexHash[:32] == fileNameHash:
 		Print.info('[VERIFIED]   {0}'.format(Path(argv[2]).name))
 	else:
-		Print.error('[MISMATCH]   Filename startes with {0} but {1} was expected - hash verified failed!'.format(fileNameHash, hexHash[:32]))
+		Print.warning('[MISMATCH]   Filename startes with {0} but {1} was expected - hash verified failed!'.format(fileNameHash, hexHash[:32]))
 	Print.info("Done!")

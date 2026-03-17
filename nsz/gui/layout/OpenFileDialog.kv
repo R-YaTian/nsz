@@ -16,7 +16,7 @@
 			height: 30
 			Button:
 				id: iconViewBtn
-				text: 'Icon View'
+				text: '图标视图'
 				background_down: 'atlas://data/images/defaulttheme/button'
 				on_press:
 					filechooser.view_mode = 'icon'
@@ -25,7 +25,7 @@
 				background_color: [1.4, 1.4, 1.4, 1]
 			Button:
 				id: listViewBtn
-				text: 'List View'
+				text: '列表视图'
 				background_down: 'atlas://data/images/defaulttheme/button'
 				on_press:
 					filechooser.view_mode = 'list'
@@ -43,9 +43,9 @@
 			size_hint_y: None
 			height: 30
 			Button:
-				text: "Cancel"
+				text: "取消"
 				on_release: root.cancel()
 
 			Button:
-				text: "Load"
+				text: "载入"
 				on_release: root.load(filechooser.path, filechooser.selection)

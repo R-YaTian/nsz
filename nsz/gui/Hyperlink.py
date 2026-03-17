@@ -1,7 +1,6 @@
 from kivy.app import App
 from kivy.core.window import Window
 from kivy.clock import Clock
-from kivy.compat import string_types
 from kivy.uix.label import Label
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.gridlayout import GridLayout
@@ -77,7 +76,7 @@ class HyperlinkLabel(ButtonBehavior, Label):
 				Clock.unschedule(self.display_tooltip)
 				self.close_tooltip()
 
-	def on_press(self):
+	def on_press(self, *args):
 		webbrowser.open(self.url)
 
 	def close_tooltip(self, *args):

@@ -1,22 +1,22 @@
 [
 	{
 		"type": "numeric",
-		"title": "Info Depth",
-		"desc": "Max depth for file info and extraction",
+		"title": "信息深度",
+		"desc": "文件信息和提取的最大深度",
 		"section": "Tools",
 		"key": "depth"
 	},
 	{
 		"type": "string",
-		"title": "Extract Regex",
-		"desc": "Regex specifying which files inside the container should be extracted",
+		"title": "提取正则表达式",
+		"desc": "指定容器中哪些文件应该被提取的正则表达式",
 		"section": "Tools",
 		"key": "extractregex"
 	},
 	{
 		"type": "bool",
-		"title": "Kivy always on top",
-		"desc": "Specifies if the Kivy window should be topmost (always on top of any other window) to improve the drag & drop experience (Windows platform only)",
+		"title": "Kivy 窗口置顶",
+		"desc": "指定 Kivy 窗口是否应该置顶 (始终在其他窗口之上) 以改进文件拖拽体验 (仅 Windows 平台)",
 		"section": "Tools",
 		"key": "kivy_topmost"
 	}

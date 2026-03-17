@@ -1,57 +1,57 @@
 [
 	{
 		"type": "numeric",
-		"title": "Threads",
-		"desc": "Number of threads to compress with. Numbers < 1 corresponds to the number of logical CPU cores",
+		"title": "线程",
+		"desc": "压缩时使用的线程数。小于 1 对应逻辑 CPU 核心数",
 		"section": "Advanced",
 		"key": "threads"
 	},
 	{
 		"type": "numeric",
-		"title": "Multitasking",
-		"desc": "Executes multiple compression tasks in parallel. Take a look at available RAM especially if compression level is over 18.",
+		"title": "多任务",
+		"desc": "并行执行多个压缩任务。如果压缩级别超过 18, 请特别注意可用 RAM。",
 		"section": "Advanced",
 		"key": "multi"
 	},
 	{
 		"type": "bool",
-		"title": "Fix Padding",
-		"desc": "Fixes PFS0 padding to match the nxdumptool/no-intro standard",
+		"title": "修复填充",
+		"desc": "修复 PFS0 填充以匹配 nxdumptool/no-intro 标准",
 		"section": "Advanced",
 		"key": "fixPadding"
 	},
 	{
 		"type": "bool",
-		"title": "Long Distance Mode",
-		"desc": "Enables zStandard long distance mode for even better compression",
+		"title": "长距离模式",
+		"desc": "启用 zStandard 长距离模式以获得更好的压缩率",
 		"section": "Advanced",
 		"key": "ldm"
 	},
 	{
 		"type": "bool",
-		"title": "Parse Cnmt",
-		"desc": "Extract TitleId/Version from Cnmt if this information cannot be obtained from the filename. Required for skipping/overwriting existing files and --rm-old-version to work properly if some not every file is named properly. Supported filenames: *TitleID*[vVersion]*",
+		"title": "解析 Cnmt",
+		"desc": "如果文件名中无法获取 TitleId/Version, 则从 Cnmt 中提取。如果要跳过/覆盖已存在的文件, 或者使用'移除旧版本'选项, 则需要开启此设置项。支持的文件名格式: *TitleID*[vVersion]*",
 		"section": "Advanced",
 		"key": "parseCnmt"
 	},
 	{
 		"type": "bool",
-		"title": "Overwrite",
-		"desc": "Continues even if there already is a file with the same name or title id inside the output directory",
+		"title": "覆盖",
+		"desc": "即使输出目录中已存在同名或 TitleId 相同的文件, 也继续处理",
 		"section": "Advanced",
 		"key": "overwrite"
 	},
 	{
 		"type": "bool",
-		"title": "rm-old-version",
-		"desc": "Removes older versions if found",
+		"title": "移除旧版本",
+		"desc": "如果找到旧版本, 则移除",
 		"section": "Advanced",
 		"key": "rm_old_version"
 	},
 	{
 		"type": "bool",
-		"title": "rm-source",
-		"desc": "Deletes source file/s after compressing/decompressing. It's recommended to only use this in combination with --verify",
+		"title": "移除源文件",
+		"desc": "压缩/解压缩后删除源文件。建议仅与'验证'选项结合使用",
 		"section": "Advanced",
 		"key": "rm_source"
 	}
