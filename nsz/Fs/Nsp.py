@@ -282,7 +282,8 @@ class Nsp(Pfs0):
 					pass
 					raise IOError('Mismatched masterKeyRevs!')
 
-		ticket.setMasterKeyRevision(newMasterKeyRev)
+		if newMasterKeyRev != 0:
+			ticket.setKeyGeneration(newMasterKeyRev + 1)
 		ticket.setRightsId((ticket.getRightsId() & 0xFFFFFFFFFFFFFFFF0000000000000000) + newMasterKeyRev)
 		ticket.setTitleKeyBlock(int.from_bytes(newTitleKey, 'big'))
 

@@ -127,16 +127,52 @@ class Ticket(File):
 
 	def getMasterKeyRevision(self):
 		self.seekStart(0x145)
-		rev = self.readInt8()
-		if rev == 0:
-			rev = self.readInt8()
-		return rev
+		key_generation = self.readInt8()
+		if key_generation == 0 or key_generation == 1:
+			return 0
+		return key_generation - 1
 
-	def setMasterKeyRevision(self, value):
+	def getKeyGeneration(self):
+		self.seekStart(0x145)
+		key_generation = self.readInt8()
+		return key_generation
+
+	def setKeyGeneration(self, value):
 		self.seekStart(0x145)
 		self.writeInt8(value)
 		return value
 
+	def keyGenerationToVersion(self, keyGeneration=None):
+		if keyGeneration is None:
+			keyGeneration = self.getKeyGeneration()
+
+		versionMap = {
+			0x00: '1.0.0-2.3.0',
+			0x01: '1.0.0-2.3.0',
+			0x02: '3.0.0',
+			0x03: '3.0.1-3.0.2',
+			0x04: '4.0.0-4.1.0',
+			0x05: '5.0.0-5.1.0',
+			0x06: '6.0.0-6.1.0',
+			0x07: '6.2.0',
+			0x08: '7.0.0-8.0.1',
+			0x09: '8.1.0-8.1.1',
+			0x0A: '9.0.0-9.0.1',
+			0x0B: '9.1.0-12.0.3',
+			0x0C: '12.1.0',
+			0x0D: '13.0.0-13.2.1',
+			0x0E: '14.0.0-14.1.2',
+			0x0F: '15.0.0-15.0.1',
+			0x10: '16.0.0-16.1.0',
+			0x11: '17.0.0-17.0.1',
+			0x12: '18.0.0-18.1.0',
+			0x13: '19.0.0-19.0.1',
+			0x14: '20.0.0-20.5.0',
+			0x15: '21.0.0-21.2.0',
+			0x16: '22.0.0-',
+			0xFF: 'Invalid'
+		}
+		return versionMap.get(keyGeneration, 'Unknown')
 
 	def getTicketId(self):
 		self.seekStart(0x150)
@@ -202,12 +238,14 @@ class Ticket(File):
 		titleId = rightsId[0:16]
 		titleKey = format(self.getTitleKeyBlock(), 'X').zfill(32)
 		masterKeyRevision = self.getMasterKeyRevision()
+		keyGeneration = self.getKeyGeneration()
 
 		Print.info('\n%sTicket\n' % (tabs))
 		super(Ticket, self).printInfo(maxDepth, indent)
 		Print.info(tabs + 'signatureType = ' + str(self.signatureType))
 		Print.info(tabs + 'keyType = ' + str(self.keyType))
-		Print.info(tabs + 'masterKeyRev = ' + str(masterKeyRevision) + " (master_key_{0:02x})".format(masterKeyRevision - 1))
+		Print.info(tabs + 'keyGeneration = ' + "0x{0:02x}".format(keyGeneration) + " (" + self.keyGenerationToVersion(keyGeneration) + ")")
+		Print.info(tabs + 'masterKeyRev = ' + "0x{0:02x}".format(masterKeyRevision) + " (master_key_{0:02x})".format(masterKeyRevision))
 		Print.info(tabs + 'ticketId = ' + str(self.ticketId))
 		Print.info(tabs + 'deviceId = ' + str(self.deviceId))
 		Print.info(tabs + 'rightsId = ' + rightsId)
@@ -215,7 +253,7 @@ class Ticket(File):
 		Print.info(tabs + 'titleId = ' + titleId)
 		Print.info(tabs + 'titleKey = ' + titleKey)
 		try:
-			Print.info(tabs + 'titleKeyDec = ' + str(hx(Keys.decryptTitleKey((self.getTitleKey()), masterKeyRevision - 1))))
+			Print.info(tabs + 'titleKeyDec = ' + str(hx(Keys.decryptTitleKey((self.getTitleKey()), masterKeyRevision))))
 		except:
 			Print.info(tabs + 'titleKeyDec = An error occurred while obtaining titleKeyDec')
 
