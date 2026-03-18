@@ -108,10 +108,10 @@ class GameList(StackLayout):
 		self.draggableScrollbar = DraggableScrollbar(self.recycleView)
 		self.add_widget(self.draggableScrollbar)
 		self.draggableScrollbar.slider.opacity = 0
-		Window.bind(on_dropfile=self.handledrops)
+		Window.bind(on_drop_file=self.handledrops)
 		self.name = "gameList"
 
-	def handledrops(self, widget, rawPath):
+	def handledrops(self, widget, rawPath, x, y, *args):
 		path = Path(rawPath.decode('utf-8')).absolute()
 		self.addFiles(path)
 
