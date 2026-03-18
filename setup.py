@@ -21,7 +21,7 @@ executables = [
 
 setup(
     name="nsz",
-    version="4.6",
+    version="4.6.1",
     description="NSZ (Nintendo Switch Zip) and XCZ (compressed XCI) compressor/decompressor",
     options={"build_exe": build_exe_options},
     executables=executables
