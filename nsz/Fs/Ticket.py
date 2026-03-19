@@ -126,8 +126,7 @@ class Ticket(File):
 
 
 	def getMasterKeyRevision(self):
-		self.seekStart(0x145)
-		key_generation = self.readInt8()
+		key_generation = self.getKeyGeneration()
 		if key_generation == 0 or key_generation == 1:
 			return 0
 		return key_generation - 1
@@ -135,6 +134,10 @@ class Ticket(File):
 	def getKeyGeneration(self):
 		self.seekStart(0x145)
 		key_generation = self.readInt8()
+		self.seekStart(0x16F)
+		rightsId_key_generation = self.readInt8()
+		if key_generation != rightsId_key_generation:
+			return rightsId_key_generation
 		return key_generation
 
 	def setKeyGeneration(self, value):
